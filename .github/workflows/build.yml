@@ -5,8 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Project
-        run: unzip -o RCA-RT2500-Android-Remote.zip
+      - name: Unzip & Patch Missing Import
+        run: |
+          unzip -o RCA-RT2500-Android-Remote.zip
+          sed -i '2i import androidx.compose.ui.unit.dp' RCA-RT2500-Android-Remote/app/src/main/java/com/rca/rt2500remote/MainActivity.kt
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
